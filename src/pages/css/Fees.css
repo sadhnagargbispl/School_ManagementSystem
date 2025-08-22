@@ -1,0 +1,88 @@
+.fees-container {
+  max-width: auto;
+  margin: auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.fees-container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2d8659;
+}
+
+.fees-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fees-form input,
+.fees-form select,
+.fees-form button {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.fees-form button {
+  background: #2d8659;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fees-form button:hover {
+  background: #206040;
+}
+
+.fees-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.fees-table th,
+.fees-table td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.fees-table th {
+  background: #f5f5f5;
+  color: #333;
+}
+
+.delete-btn,
+.paid-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 2px;
+  transition: 0.3s;
+}
+
+.paid-btn {
+  background: #28a745;
+  color: white;
+}
+
+.paid-btn:hover {
+  background: #1c7c32;
+}
+
+.delete-btn {
+  background: #ff4d4d;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
+}

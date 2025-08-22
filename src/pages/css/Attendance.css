@@ -1,0 +1,132 @@
+/* Attendance.css */
+
+.attendance-container {
+  padding: 20px;
+  max-width: auto;
+  margin: auto;
+  background: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+
+/* Date Section */
+.date-section {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-section label {
+  font-weight: bold;
+  color: #34495e;
+}
+
+.date-section input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.date-section input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+/* Table */
+.attendance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 500px;
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.attendance-table th {
+  background-color: #3498db;
+  color: white;
+}
+
+.attendance-table td {
+  background-color: #f9f9f9;
+}
+
+.attendance-table tr:hover td {
+  background-color: #eef6fc;
+}
+
+/* Attendance Buttons */
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 5px;
+  font-weight: bold;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.present {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.absent {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.active {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Submit Button */
+.submit-section {
+  margin-top: 20px;
+}
+
+.save-btn {
+  background-color: #3498db;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .attendance-container {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .date-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    margin-bottom: 5px;
+  }
+}

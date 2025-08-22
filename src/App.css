@@ -1,0 +1,13 @@
+/* App.css */
+
+.app-container {
+  display: flex;
+}
+
+.main-content {
+  margin-left: 220px; /* Same as sidebar width */
+  padding: 20px;
+  flex: 1;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}

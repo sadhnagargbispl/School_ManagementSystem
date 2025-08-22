@@ -1,0 +1,119 @@
+--CREATE DATABASE SchoolManagement;
+--USE SchoolManagement;
+--CREATE TABLE Students (
+--    AdmissionNo INT IDENTITY(2025001,1) PRIMARY KEY,  -- Auto-increment admission number starting from 2025001
+--    FirstName NVARCHAR(50) NOT NULL,
+--    LastName NVARCHAR(50),
+--    Gender NVARCHAR(10),
+--    DateOfBirth DATE,
+--    AdmissionDate DATE NOT NULL DEFAULT GETDATE(),
+--    ClassName NVARCHAR(20),
+--    Section NVARCHAR(10),
+--    Address NVARCHAR(200),
+--    City NVARCHAR(50),
+--    State NVARCHAR(50),
+--    Pincode NVARCHAR(10),
+--    ParentName NVARCHAR(100),
+--    ParentContact NVARCHAR(15),
+--    Email NVARCHAR(100),
+--    Phone NVARCHAR(15)
+--);
+--CREATE TABLE Staff (
+--    StaffID INT IDENTITY(1,1) PRIMARY KEY,
+--    FirstName NVARCHAR(50) NOT NULL,
+--    LastName NVARCHAR(50),
+--    Gender NVARCHAR(10),
+--    DateOfBirth DATE,
+--    JoiningDate DATE NOT NULL DEFAULT GETDATE(),
+--    Designation NVARCHAR(50),
+--    Department NVARCHAR(50),
+--    Email NVARCHAR(100),
+--    Phone NVARCHAR(15),
+--    Address NVARCHAR(200),
+--    City NVARCHAR(50),
+--    State NVARCHAR(50),
+--    Pincode NVARCHAR(10)
+--);
+--CREATE TABLE Fees (
+--    FeeID INT IDENTITY(1,1) PRIMARY KEY,
+--    AdmissionNo INT NOT NULL,                       -- Link to Students table
+--    StudentName NVARCHAR(100) NOT NULL,             -- Optional, for quick reference
+--    ClassName NVARCHAR(20),
+--    Section NVARCHAR(10),
+--    FeeType NVARCHAR(50) NOT NULL,                 -- Tuition, Exam, Library, etc.
+--    Amount DECIMAL(10,2) NOT NULL,
+--    PaidAmount DECIMAL(10,2) DEFAULT 0,
+--    DueAmount AS (Amount - PaidAmount) PERSISTED,
+--    PaymentDate DATE,
+--    Status NVARCHAR(20) DEFAULT 'Pending',         -- Pending, Paid, Partially Paid
+--    Remarks NVARCHAR(200)
+--);
+
+---- Add a foreign key to link with Students table
+--ALTER TABLE Fees
+--ADD CONSTRAINT FK_Fees_Students
+--FOREIGN KEY (AdmissionNo) REFERENCES Students(AdmissionNo);
+--GO
+--CREATE TABLE Attendance (
+--    AttendanceID INT IDENTITY(1,1) PRIMARY KEY,
+--    AdmissionNo INT NOT NULL,                    -- Link to Students
+--    StudentName NVARCHAR(100) NOT NULL,          -- Optional quick reference
+--    ClassName NVARCHAR(20),
+--    Section NVARCHAR(10),
+--    AttendanceDate DATE NOT NULL,
+--    Status NVARCHAR(10) NOT NULL,               -- Present / Absent / Leave
+--    Remarks NVARCHAR(200)
+--);
+
+---- Add foreign key linking to Students table
+--ALTER TABLE Attendance
+--ADD CONSTRAINT FK_Attendance_Students
+--FOREIGN KEY (AdmissionNo) REFERENCES Students(AdmissionNo);
+--CREATE TABLE Timetable (
+--    TimetableID INT IDENTITY(1,1) PRIMARY KEY,
+--    ClassName NVARCHAR(20) NOT NULL,      -- e.g., "10th A"
+--    Subject NVARCHAR(50) NOT NULL,
+--    Teacher NVARCHAR(100) NOT NULL,
+--    Day NVARCHAR(10) NOT NULL,            -- Monday, Tuesday...
+--    StartTime TIME NOT NULL,
+--    EndTime TIME NOT NULL
+--);
+--CREATE TABLE Exams (
+--    ExamID INT IDENTITY(1,1) PRIMARY KEY,
+--    ExamName NVARCHAR(100) NOT NULL,       -- e.g., "Mid-Term", "Final"
+--    ClassName NVARCHAR(20) NOT NULL,       -- e.g., "10th A"
+--    Subject NVARCHAR(50) NOT NULL,
+--    ExamDate DATE NOT NULL,
+--    StartTime TIME NOT NULL,
+--    EndTime TIME NOT NULL,
+--    TotalMarks INT NOT NULL
+--);
+--CREATE TABLE Library (
+--    BookID INT IDENTITY(1,1) PRIMARY KEY,
+--    Title NVARCHAR(150) NOT NULL,
+--    Author NVARCHAR(100) NOT NULL,
+--    Category NVARCHAR(50),
+--    ISBN NVARCHAR(20) NOT NULL,
+--    Status NVARCHAR(20) DEFAULT 'Available' -- Available / Issued
+--);
+--CREATE TABLE StaffAttendance (
+--    AttendanceID INT IDENTITY(1,1) PRIMARY KEY,
+--    StaffID INT NOT NULL,           -- Reference to Staff table
+--    AttendanceDate DATE NOT NULL,
+--    Status NVARCHAR(20) NOT NULL,   -- Present / Absent / Leave
+--    Remarks NVARCHAR(200),
+--    CONSTRAINT FK_Staff FOREIGN KEY (StaffID) REFERENCES Staff(StaffID)
+--);
+--CREATE TABLE StaffFees (
+--    FeeId INT IDENTITY(1,1) PRIMARY KEY,
+--    StaffId INT NOT NULL,             -- FK to Staff table
+--    StaffName NVARCHAR(100) NOT NULL, -- optional if you want redundancy
+--    MonthYear NVARCHAR(20) NOT NULL,  -- e.g., 'August 2025'
+--    BaseSalary DECIMAL(10,2) NOT NULL,
+--    Bonus DECIMAL(10,2) DEFAULT 0,
+--    Deductions DECIMAL(10,2) DEFAULT 0,
+--    NetSalary AS (BaseSalary + Bonus - Deductions) PERSISTED,
+--    PaymentDate DATE DEFAULT GETDATE(),
+--    PaymentStatus NVARCHAR(20) DEFAULT 'Pending', -- Paid, Pending, Partially Paid
+--    Remarks NVARCHAR(200)
+--);

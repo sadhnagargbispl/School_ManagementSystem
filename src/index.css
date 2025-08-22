@@ -1,0 +1,8 @@
+/* minimal reset + simple bg */
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: #f3f4f6; /* gray-50 */
+  color: #111827;
+}
+a { color: inherit; text-decoration: none; }

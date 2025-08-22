@@ -1,0 +1,68 @@
+.stafffees-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.stafffees-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stafffees-form input,
+.stafffees-form select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  flex: 1 1 150px;
+  max-width: 200px;
+}
+
+.add-btn {
+  padding: 10px 15px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background-color: #45a049;
+}
+
+.stafffees-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stafffees-table th,
+.stafffees-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.stafffees-table th {
+  background-color: #f2f2f2;
+}
+
+.delete-btn {
+  padding: 5px 10px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #777;
+  padding: 10px;
+}
